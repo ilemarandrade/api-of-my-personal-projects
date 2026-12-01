@@ -7,15 +7,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Express + Mongoose REST API (TypeScript, ESM) for a personal portfolio. It hosts several independent **projects**, each in its own module under `src/projects/`:
 
 - **wallet** — user auth (signup/login/password recovery via email) and a per-user account with balance and movements (recharge, pay, delete movement). Auth belongs to the wallet; other projects do not use it.
-- **chef** — public `POST /api/v1/chef/suggest`: upload a photo of ingredients and an agent (LangChain + OpenAI `gpt-4o-mini`, traced in LangSmith) proposes dishes. The agent in `src/projects/chef/agent/` is a course exercise the owner implements progressively: it is currently a stub with TODOs — do not write the agent logic unless asked.
+- **chef** — public `POST /api/v1/chef/chat`: a conversation with an agent (multipart: optional `message`, optional `image`, optional `threadId` UUID; replies `{ threadId, reply }`; the agent remembers each thread in memory via a `MemorySaver` checkpointer, lost on restart). The agent (LangChain + OpenAI `gpt-4o-mini`, traced in LangSmith) proposes dishes from a photo of ingredients or a description. The agent in `src/projects/chef/agent/` is a course exercise the owner implements progressively: it is currently a stub with TODOs — do not write the agent logic unless asked.
 
 Deployed on Railway.
 
 ## Commands
 
 - `npm run build` — `tsc` to `dist/`; `npm start` — `node dist/index.js` (Railway runs build, then start)
-- `npm run dev` — `tsc -w & nodemon dist/index.js` (the `&` backgrounds `tsc` only in a POSIX shell; on Windows cmd run `npx tsc -w` and `npx nodemon dist/index.js` in separate terminals)
-- `npm run chef:try -- <image> [preferences]` — run the chef agent on a local image without Express
+- `pnpm dev` — nodemon watches `src/`, rebuilds with `tsc` and restarts `node dist/index.js` on each change (works the same in cmd, PowerShell and POSIX shells)
+- `npm run chef:try -- <image> [message]` — run the chef agent on a local image without Express
 - `npx tsc --noEmit` — type-check only
 - `npm run lint` / `npm run lint-fix` — ESLint (standard-with-typescript + prettier)
 - `npm run format -- <path>` — Prettier
@@ -44,7 +44,7 @@ src/projects/chef/    routes.ts (rate limit + multer upload) → controller.ts �
 - **Controllers** are thin: pull `lang` header (default `'en'`), body/query/file, and `req.user`, call a service, then `res.status(statusCode).send(response)`.
 - **Services** contain all logic and never throw to the controller: they return `IResponseServices<T>` = `{ statusCode, response }` (`shared/types/request.ts`). Errors are caught and mapped to 400 with a translated message. Follow this contract for new endpoints.
 - **i18n**: every user-facing message goes through `handleTraductions(lang).t('some.dot.path')` over `shared/i18n/{en,es}.ts` (unknown lang falls back to `en`). One file per language, keys grouped per project (`message.*` for wallet, `chef.*`). `es.ts` exports `TypesTraductions`; add keys to both files. Wallet email templates live in `projects/wallet/mails/`.
-- **Chef upload**: field `image`, max 4 MB, jpeg/png/webp, optional `preferences` (≤ 500 chars). Multer errors are mapped to translated 400s in `routes.ts`. The image reaches the agent as a base64 data URL. `CHEF_STUB_FAIL=1` makes the stub throw, to exercise the error path.
+- **Chef upload**: field `image`, max 4 MB, jpeg/png/webp, optional `message` (≤ 500 chars; a request needs a message or an image), optional `threadId` (UUID, generated if missing). Multer errors are mapped to translated 400s in `routes.ts`. The image reaches the agent as a base64 data URL.
 - **Wallet data model**: `User` and `Account` are separate collections linked by `Account.user_id`; an Account is created alongside the User at signup. Movements are an embedded array on Account, newest first (`unshift`), each storing `remaining_balance`. Deleting a movement removes it and pushes a compensating movement with `wasRemoved: true`; `GET /movements?removedMoves=true` lists those. Pagination (`page`, `rowsPerPage`) is done in memory on the array. Amounts are rounded to 2 decimals via `utils/formatNumberDecimal`.
 - **Password reset**: `forgot_password` signs a 10-minute JWT, stores it in `User.token_to_reset_password`, and emails it; `new_password` requires the token to both verify and match the stored value, then clears it.
 
