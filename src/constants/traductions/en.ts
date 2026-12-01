@@ -1,4 +1,4 @@
-import { TypesTraductions } from './es';
+import { TypesTraductions } from './es.js';
 
 const en: TypesTraductions = {
   message: {
