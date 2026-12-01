@@ -5,7 +5,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "tsc -w & nodemon dist/index.js",
+    "dev": "nodemon --watch src --ext ts --exec \"tsc && node dist/index.js\"",
     "build": "tsc",
     "start": "node dist/index.js",
     "chef:try": "tsc && node dist/projects/chef/scripts/try-agent.js",
@@ -53,5 +53,10 @@
   },
   "engines": {
     "node": ">=20"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "bcrypt"
+    ]
   }
 }
