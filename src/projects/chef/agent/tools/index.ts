@@ -1,10 +1,17 @@
-// TODO (práctica LangChain):
-// Aquí vas sumando las tools del agente; agent.ts las recibe todas desde `tools`.
-//  - Crea cada tool con `tool()` de 'langchain', con un `name`, una
-//    `description` clara (el modelo decide usarla según ella) y un
-//    `schema` de zod para sus argumentos.
-//  - Ideas: buscar recetas en una API pública, info nutricional de un
-//    ingrediente, convertir unidades (tazas ↔ gramos).
-//  - Una tool por archivo en esta carpeta y regístrala en el array.
-//  - Cuando agregues la primera, cambia el tipo `unknown[]` por el de LangChain.
-export const tools: unknown[] = [];
+import { tavily } from '@tavily/core';
+import { DynamicStructuredTool, tool } from '@langchain/core/tools';
+
+const tvly = tavily({ apiKey: process.env.TAVILY_API_KEY });
+
+const webSearch = tool(
+  async ({ query }: { query: string }) => {
+    return await tvly.search(query);
+  },
+
+  {
+    name: 'web_search',
+    description: 'Search the web for information',
+  }
+);
+
+export const tools: DynamicStructuredTool[] = [webSearch];
