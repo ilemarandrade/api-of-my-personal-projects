@@ -40,6 +40,7 @@ const es: TypesTraductions = {
     preferences_too_long: 'Las preferencias deben tener 500 caracteres o menos.',
     rate_limited: 'Demasiadas solicitudes, intenta de nuevo en una hora.',
     agent_error: 'El chef no pudo procesar la imagen.',
+    invalid_request: 'La solicitud no es válida, revisa los campos enviados.',
   },
 };
 

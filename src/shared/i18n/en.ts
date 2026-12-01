@@ -37,6 +37,7 @@ const en: TypesTraductions = {
     preferences_too_long: 'Preferences must be 500 characters or fewer.',
     rate_limited: 'Too many requests, try again in an hour.',
     agent_error: 'The chef could not process the image.',
+    invalid_request: 'The request is not valid, check the sent fields.',
   },
 };
 
