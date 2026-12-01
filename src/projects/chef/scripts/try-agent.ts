@@ -1,5 +1,6 @@
 // Run the chef agent against a local image, without Express:
-//   npm run chef:try -- <path-to-image> [preferences]
+//   npm run chef:try -- <path-to-image> [message]
+import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { extname } from 'node:path';
 import dotenv from 'dotenv';
@@ -14,8 +15,8 @@ const MIME_BY_EXTENSION: Record<string, string> = {
   '.webp': 'image/webp',
 };
 
-const [imagePath, preferences] = process.argv.slice(2);
-const usage = 'Usage: npm run chef:try -- <path-to-image> [preferences]';
+const [imagePath, message] = process.argv.slice(2);
+const usage = 'Usage: npm run chef:try -- <path-to-image> [message]';
 
 if (!imagePath) {
   console.error(usage);
@@ -24,7 +25,9 @@ if (!imagePath) {
 
 const mime = MIME_BY_EXTENSION[extname(imagePath).toLowerCase()];
 if (!mime) {
-  console.error(`Unsupported image type. Use .jpg, .jpeg, .png or .webp\n${usage}`);
+  console.error(
+    `Unsupported image type. Use .jpg, .jpeg, .png or .webp\n${usage}`
+  );
   process.exit(1);
 }
 
@@ -32,5 +35,10 @@ const imageDataUrl = `data:${mime};base64,${readFileSync(imagePath).toString(
   'base64'
 )}`;
 
-const suggestion = await runChefAgent({ imageDataUrl, preferences, lang: 'es' });
-console.log(suggestion);
+const reply = await runChefAgent({
+  imageDataUrl,
+  message,
+  threadId: randomUUID(),
+  lang: 'es',
+});
+console.log(reply);

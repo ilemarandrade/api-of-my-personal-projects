@@ -1,40 +1,56 @@
 import { Lang } from '../../../shared/types/request.js';
+import { createAgent, HumanMessage, initChatModel } from 'langchain';
+import { CHEF_MODEL } from './model.js';
+import { tools } from './tools/index.js';
+import { systemPromptChef } from './prompt.js';
+import { LangChainTracer } from '@langchain/core/tracers/tracer_langchain';
+import { MemorySaver } from '@langchain/langgraph';
+
+const checkpointer = new MemorySaver();
 
 export interface ChefAgentInput {
   // data URL: `data:<mime>;base64,<...>`
-  imageDataUrl: string;
-  preferences?: string;
+  imageDataUrl?: string;
+  message?: string;
+  threadId: string;
   lang: Lang;
 }
 
 // Single public entry point of the agent; knows nothing about Express.
 export async function runChefAgent(input: ChefAgentInput): Promise<string> {
-  // Hook to exercise the API error path. Remove it once the real agent exists.
-  if (process.env.CHEF_STUB_FAIL === '1') {
-    throw new Error('stub failure');
-  }
+  const model = await initChatModel(CHEF_MODEL, {
+    temperature: 1,
+  });
 
-  // TODO (práctica LangChain): reemplaza este stub por el agente real.
-  //  1. Crea el agente con `createAgent` de 'langchain', pasándole el modelo
-  //     de model.ts, `systemPrompt: getSystemPrompt(input.lang)` y `tools`
-  //     de tools/index.ts.
-  //  2. Construye el mensaje humano con contenido multimodal:
-  //     un bloque de texto (incluye input.preferences si vienen) y un bloque
-  //     `{ type: 'image_url', image_url: { url: input.imageDataUrl } }`.
-  //  3. Llama `agent.invoke({ messages: [...] })` y devuelve el texto del
-  //     último mensaje.
-  //  4. Para que las trazas vayan al proyecto de LangSmith del chef, pasa en
-  //     el invoke `{ callbacks: [new LangChainTracer({ projectName:
-  //     process.env.LANGSMITH_PROJECT_CHEF })] }` (LangChainTracer viene de
-  //     "@langchain/core/tracers/tracer_langchain"). Con LANGSMITH_TRACING=true
-  //     verás cada paso en LangSmith.
-  const prefs = input.preferences;
-  if (input.lang === 'es') {
-    return `[stub] Aquí el chef propondrá platos a partir de tu foto${
-      prefs ? ` respetando: ${prefs}` : ''
-    }.`;
-  }
-  return `[stub] The chef will suggest dishes from your photo here${
-    prefs ? `, respecting: ${prefs}` : ''
-  }.`;
+  const agent = createAgent({
+    model,
+    tools: tools,
+    systemPrompt: systemPromptChef,
+    checkpointer,
+  });
+
+  const userMessage = new HumanMessage({
+    content: [
+      ...(input.message ? [{ type: 'text', text: input.message }] : []),
+      ...(input.imageDataUrl
+        ? [{ type: 'image_url', image_url: { url: input.imageDataUrl } }]
+        : []),
+    ],
+  });
+
+  const response = await agent.invoke(
+    { messages: [userMessage] },
+    {
+      callbacks: [
+        new LangChainTracer({
+          projectName: process.env.LANGSMITH_PROJECT_CHEF,
+        }),
+      ],
+      configurable: { thread_id: input.threadId },
+    }
+  );
+
+  const text = response.messages.at(-1)?.text;
+  if (!text) throw new Error('Empty agent response');
+  return text;
 }

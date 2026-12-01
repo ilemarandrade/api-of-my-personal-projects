@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import handleTraductions from '../../shared/i18n/handleTraductions.js';
 import {
   IResponse,
@@ -6,46 +7,68 @@ import {
 } from '../../shared/types/request.js';
 import { runChefAgent } from './agent/agent.js';
 
-const MAX_PREFERENCES_LENGTH = 500;
+const MAX_MESSAGE_LENGTH = 500;
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-interface ISuggestMeal {
+interface IChatWithChef {
   file?: Express.Multer.File;
-  preferences?: string;
+  message?: string;
+  threadId?: string;
   lang: Lang;
 }
 
-export async function suggestMeal({
+export async function chatWithChef({
   file,
-  preferences,
+  message,
   lang,
-}: ISuggestMeal): Promise<IResponseServices<{ suggestion: string } | IResponse>> {
+  threadId,
+}: IChatWithChef): Promise<
+  IResponseServices<{ threadId: string; reply: string } | IResponse>
+> {
   const { t } = handleTraductions(lang);
 
-  if (!file) {
-    return { statusCode: 400, response: { message: t('chef.image_required') } };
-  }
-
-  const cleanPreferences =
-    typeof preferences === 'string' ? preferences.trim() : undefined;
-
-  if (cleanPreferences && cleanPreferences.length > MAX_PREFERENCES_LENGTH) {
+  if (threadId && !UUID_REGEX.test(threadId)) {
     return {
       statusCode: 400,
-      response: { message: t('chef.preferences_too_long') },
+      response: { message: t('chef.invalid_thread_id') },
     };
   }
 
-  const imageDataUrl = `data:${file.mimetype};base64,${file.buffer.toString(
-    'base64'
-  )}`;
+  const cleanMessage =
+    typeof message === 'string' ? message.trim() : undefined;
+
+  if (!file && !cleanMessage) {
+    return {
+      statusCode: 400,
+      response: { message: t('chef.message_or_image_required') },
+    };
+  }
+
+  if (cleanMessage && cleanMessage.length > MAX_MESSAGE_LENGTH) {
+    return {
+      statusCode: 400,
+      response: { message: t('chef.message_too_long') },
+    };
+  }
+
+  const imageDataUrl = file
+    ? `data:${file.mimetype};base64,${file.buffer.toString('base64')}`
+    : undefined;
+
+  const currentThreadId = threadId || randomUUID();
 
   try {
-    const suggestion = await runChefAgent({
+    const reply = await runChefAgent({
       imageDataUrl,
-      preferences: cleanPreferences || undefined,
+      message: cleanMessage || undefined,
+      threadId: currentThreadId,
       lang,
     });
-    return { statusCode: 200, response: { suggestion } };
+    return {
+      statusCode: 200,
+      response: { threadId: currentThreadId, reply },
+    };
   } catch (error) {
     console.error(error);
     return { statusCode: 400, response: { message: t('chef.agent_error') } };
