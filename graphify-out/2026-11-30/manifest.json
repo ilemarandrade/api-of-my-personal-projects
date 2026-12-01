@@ -1,0 +1,158 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1796081974.3492575,
+    "seen": 1796082271.1879256,
+    "ast_hash": "0f17a012e64533513d787106c37bcfc7",
+    "semantic_hash": "0f17a012e64533513d787106c37bcfc7"
+  },
+  ".eslintrc.json": {
+    "mtime": 1796079152.5984302,
+    "seen": 1796082271.18793,
+    "ast_hash": "733678b22f190763381d3baf524fecf6",
+    "semantic_hash": "733678b22f190763381d3baf524fecf6"
+  },
+  ".prettierrc.json": {
+    "mtime": 1796079152.5994344,
+    "seen": 1796082271.187932,
+    "ast_hash": "9757c5b7850b887d730356f4a2d3d1d8",
+    "semantic_hash": "9757c5b7850b887d730356f4a2d3d1d8"
+  },
+  ".vscode/launch.json": {
+    "mtime": 1796079152.6004355,
+    "seen": 1796082271.187933,
+    "ast_hash": "991f161332de6f03ba46a938443b3017",
+    "semantic_hash": "991f161332de6f03ba46a938443b3017"
+  },
+  "package.json": {
+    "mtime": 1796079152.602941,
+    "seen": 1796082271.187934,
+    "ast_hash": "793abd86187490df4f76a7d60d00a6db",
+    "semantic_hash": "793abd86187490df4f76a7d60d00a6db"
+  },
+  "src/constants/mails/recoveryPassword.ts": {
+    "mtime": 1796079152.603941,
+    "seen": 1796082271.1879346,
+    "ast_hash": "bfedb07c10927f4525925f83d591d861",
+    "semantic_hash": "bfedb07c10927f4525925f83d591d861"
+  },
+  "src/constants/traductions/en.ts": {
+    "mtime": 1796079152.6049418,
+    "seen": 1796082271.1879356,
+    "ast_hash": "1c77bc73b3ac986981d1913c2d0d7e3a",
+    "semantic_hash": "1c77bc73b3ac986981d1913c2d0d7e3a"
+  },
+  "src/constants/traductions/es.ts": {
+    "mtime": 1796079152.6049418,
+    "seen": 1796082271.1879363,
+    "ast_hash": "2f730b1786306e8da7fb565029493585",
+    "semantic_hash": "2f730b1786306e8da7fb565029493585"
+  },
+  "src/controllers/authControllers.ts": {
+    "mtime": 1796079152.6059415,
+    "seen": 1796082271.187937,
+    "ast_hash": "5883462b297da21db7718c5d426d2ca9",
+    "semantic_hash": "5883462b297da21db7718c5d426d2ca9"
+  },
+  "src/controllers/walletControllers.ts": {
+    "mtime": 1796079152.6059415,
+    "seen": 1796082271.1879375,
+    "ast_hash": "282e93dd3329760f672d7ce1baf58299",
+    "semantic_hash": "282e93dd3329760f672d7ce1baf58299"
+  },
+  "src/index.ts": {
+    "mtime": 1796079152.6069427,
+    "seen": 1796082271.1879382,
+    "ast_hash": "96e275df20973170123383547213081f",
+    "semantic_hash": "96e275df20973170123383547213081f"
+  },
+  "src/midlewares/verify_user_token.ts": {
+    "mtime": 1796079152.6069427,
+    "seen": 1796082271.1879392,
+    "ast_hash": "a3d7e3f7011fef7191c8d9a86d5d6121",
+    "semantic_hash": "a3d7e3f7011fef7191c8d9a86d5d6121"
+  },
+  "src/models/Account.ts": {
+    "mtime": 1796079152.6084466,
+    "seen": 1796082271.1879396,
+    "ast_hash": "1828510337bd796724ba8bb9ac39024a",
+    "semantic_hash": "1828510337bd796724ba8bb9ac39024a"
+  },
+  "src/models/Request.ts": {
+    "mtime": 1796079152.6084466,
+    "seen": 1796082271.1879404,
+    "ast_hash": "7fba5a052d5e6b255e926b47c2cf7b9f",
+    "semantic_hash": "7fba5a052d5e6b255e926b47c2cf7b9f"
+  },
+  "src/models/User.ts": {
+    "mtime": 1796079152.6094515,
+    "seen": 1796082271.1879408,
+    "ast_hash": "2539b367df754ff151c3ee9ef6c41047",
+    "semantic_hash": "2539b367df754ff151c3ee9ef6c41047"
+  },
+  "src/services/authServices.ts": {
+    "mtime": 1796079152.6094515,
+    "seen": 1796082271.1879413,
+    "ast_hash": "2d58f2845002d4083087b6f57e5ea104",
+    "semantic_hash": "2d58f2845002d4083087b6f57e5ea104"
+  },
+  "src/services/walletServices.ts": {
+    "mtime": 1796079152.610452,
+    "seen": 1796082271.187942,
+    "ast_hash": "1d36af135576168018fa7a00f8b336b8",
+    "semantic_hash": "1d36af135576168018fa7a00f8b336b8"
+  },
+  "src/utils/encryptPassword.ts": {
+    "mtime": 1796079152.610452,
+    "seen": 1796082271.187943,
+    "ast_hash": "29464f5cda74ecd89fb88998075fba4a",
+    "semantic_hash": "29464f5cda74ecd89fb88998075fba4a"
+  },
+  "src/utils/formatNumberDecimal.ts": {
+    "mtime": 1796079152.6114507,
+    "seen": 1796082271.1879435,
+    "ast_hash": "bbae5dace4e718c671f2ab7db2bf3901",
+    "semantic_hash": "bbae5dace4e718c671f2ab7db2bf3901"
+  },
+  "src/utils/handleTraductions.ts": {
+    "mtime": 1796079152.6114507,
+    "seen": 1796082271.1879442,
+    "ast_hash": "a7202b0d61c765917c1c12224bd7aaae",
+    "semantic_hash": "a7202b0d61c765917c1c12224bd7aaae"
+  },
+  "src/utils/sendEmail.ts": {
+    "mtime": 1796079152.6124504,
+    "seen": 1796082271.187945,
+    "ast_hash": "d559b85604e32f76a49cb9523c84b52f",
+    "semantic_hash": "d559b85604e32f76a49cb9523c84b52f"
+  },
+  "src/v1/routes/auth.ts": {
+    "mtime": 1796079152.6134512,
+    "seen": 1796082271.1879458,
+    "ast_hash": "edf5f150bf516c35eae8c2b7d0a07a46",
+    "semantic_hash": "edf5f150bf516c35eae8c2b7d0a07a46"
+  },
+  "src/v1/routes/wallet.ts": {
+    "mtime": 1796079152.6134512,
+    "seen": 1796082271.1879466,
+    "ast_hash": "876688465feffe10df2d1de161f727d7",
+    "semantic_hash": "876688465feffe10df2d1de161f727d7"
+  },
+  "tsconfig.json": {
+    "mtime": 1796079152.6144507,
+    "seen": 1796082271.1879473,
+    "ast_hash": "e5be5262485718b1f5ecf88c848f97ec",
+    "semantic_hash": "e5be5262485718b1f5ecf88c848f97ec"
+  },
+  "vercel.json": {
+    "mtime": 1796079152.6144507,
+    "seen": 1796082271.1879478,
+    "ast_hash": "b4c6b38c36e0a9ba190cf83d91509422",
+    "semantic_hash": "b4c6b38c36e0a9ba190cf83d91509422"
+  },
+  "CLAUDE.md": {
+    "mtime": 1796081974.3435028,
+    "seen": 1796082271.1879485,
+    "ast_hash": "71af7e27f3f83d78ebdcb7b4d139dd0a",
+    "semantic_hash": "71af7e27f3f83d78ebdcb7b4d139dd0a"
+  }
+}

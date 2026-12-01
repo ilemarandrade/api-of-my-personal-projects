@@ -1,0 +1,230 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1796083730.558453,
+    "seen": 1796085862.186651,
+    "ast_hash": "8be1ac145257b0fed1986fee10ab6bff",
+    "semantic_hash": ""
+  },
+  ".eslintrc.json": {
+    "mtime": 1796079152.5984302,
+    "seen": 1796082271.18793,
+    "ast_hash": "733678b22f190763381d3baf524fecf6",
+    "semantic_hash": "733678b22f190763381d3baf524fecf6"
+  },
+  ".prettierrc.json": {
+    "mtime": 1796079152.5994344,
+    "seen": 1796082271.187932,
+    "ast_hash": "9757c5b7850b887d730356f4a2d3d1d8",
+    "semantic_hash": "9757c5b7850b887d730356f4a2d3d1d8"
+  },
+  ".vscode/launch.json": {
+    "mtime": 1796079152.6004355,
+    "seen": 1796082271.187933,
+    "ast_hash": "991f161332de6f03ba46a938443b3017",
+    "semantic_hash": "991f161332de6f03ba46a938443b3017"
+  },
+  "package.json": {
+    "mtime": 1796085354.4345164,
+    "seen": 1796085862.1866696,
+    "ast_hash": "e33cd4280d6192ea8fae2734a5b0a44a",
+    "semantic_hash": ""
+  },
+  "src/index.ts": {
+    "mtime": 1796085621.3709488,
+    "seen": 1796085862.186672,
+    "ast_hash": "8de9aa0ae62b57494837d6cd0c19db24",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1796085354.3513377,
+    "seen": 1796085862.1867082,
+    "ast_hash": "a3104ce9f652a0adb591f96715959d6a",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1796085858.070974,
+    "seen": 1796085862.1867096,
+    "ast_hash": "c4f52a3a126691e77e237219ed79de9b",
+    "semantic_hash": ""
+  },
+  "src/projects/chef/agent/agent.ts": {
+    "mtime": 1796085595.0099833,
+    "seen": 1796085862.1866739,
+    "ast_hash": "af9848f3cb15d97cafec281a44d7ca65",
+    "semantic_hash": ""
+  },
+  "src/projects/chef/agent/model.ts": {
+    "mtime": 1796085593.122573,
+    "seen": 1796085862.1866758,
+    "ast_hash": "1dd49f1916feb544be9ae6cfcf0f6dcd",
+    "semantic_hash": ""
+  },
+  "src/projects/chef/agent/prompt.ts": {
+    "mtime": 1796085593.7407393,
+    "seen": 1796085862.1866772,
+    "ast_hash": "27ad3613e10f59d6e6b0772b5bd2c3b9",
+    "semantic_hash": ""
+  },
+  "src/projects/chef/agent/tools/index.ts": {
+    "mtime": 1796085594.3428957,
+    "seen": 1796085862.1866791,
+    "ast_hash": "6a9403550d16c64a92678df56adf1a6b",
+    "semantic_hash": ""
+  },
+  "src/projects/chef/controller.ts": {
+    "mtime": 1796085614.3668675,
+    "seen": 1796085862.1866803,
+    "ast_hash": "af3f411f2a0a9496e4fb2e720eb514d3",
+    "semantic_hash": ""
+  },
+  "src/projects/chef/index.ts": {
+    "mtime": 1796085615.5685577,
+    "seen": 1796085862.1866817,
+    "ast_hash": "07953b02c277544ae0acbeee8c16aca1",
+    "semantic_hash": ""
+  },
+  "src/projects/chef/routes.ts": {
+    "mtime": 1796085614.981771,
+    "seen": 1796085862.1866832,
+    "ast_hash": "f3e19dfd6e07914976a59e98e2503b04",
+    "semantic_hash": ""
+  },
+  "src/projects/chef/scripts/try-agent.ts": {
+    "mtime": 1796085616.1603723,
+    "seen": 1796085862.1866844,
+    "ast_hash": "0368a3b120e71e3e8bb86eb867b7a4ce",
+    "semantic_hash": ""
+  },
+  "src/projects/chef/service.ts": {
+    "mtime": 1796085613.7642798,
+    "seen": 1796085862.1866853,
+    "ast_hash": "67b48aa90686046cf8e9700f21c68363",
+    "semantic_hash": ""
+  },
+  "src/projects/wallet/controllers/authControllers.ts": {
+    "mtime": 1796085390.5436273,
+    "seen": 1796085862.1866868,
+    "ast_hash": "ebfff1008fd857dfa9ad345815d2a0e3",
+    "semantic_hash": ""
+  },
+  "src/projects/wallet/controllers/walletControllers.ts": {
+    "mtime": 1796085390.552245,
+    "seen": 1796085862.1866877,
+    "ast_hash": "5a2b2c561a81481321d37dd7927741e2",
+    "semantic_hash": ""
+  },
+  "src/projects/wallet/index.ts": {
+    "mtime": 1796085400.54784,
+    "seen": 1796085862.1866891,
+    "ast_hash": "c927e199dea692ecd1bff569ca891c8f",
+    "semantic_hash": ""
+  },
+  "src/projects/wallet/mails/recoveryPassword.ts": {
+    "mtime": 1796079152.603941,
+    "seen": 1796085862.18669,
+    "ast_hash": "bfedb07c10927f4525925f83d591d861",
+    "semantic_hash": ""
+  },
+  "src/projects/wallet/middlewares/verify_user_token.ts": {
+    "mtime": 1796085390.558295,
+    "seen": 1796085862.186691,
+    "ast_hash": "8edeb3c1c20c2c6b7c4c77b7b281903b",
+    "semantic_hash": ""
+  },
+  "src/projects/wallet/models/Account.ts": {
+    "mtime": 1796079152.6084466,
+    "seen": 1796085862.1866927,
+    "ast_hash": "1828510337bd796724ba8bb9ac39024a",
+    "semantic_hash": ""
+  },
+  "src/projects/wallet/models/User.ts": {
+    "mtime": 1796079152.6094515,
+    "seen": 1796085862.186694,
+    "ast_hash": "2539b367df754ff151c3ee9ef6c41047",
+    "semantic_hash": ""
+  },
+  "src/projects/wallet/routes/auth.ts": {
+    "mtime": 1796085390.5974078,
+    "seen": 1796085862.1866949,
+    "ast_hash": "e04e82de8c90bda2a95ef8830daa6cde",
+    "semantic_hash": ""
+  },
+  "src/projects/wallet/routes/wallet.ts": {
+    "mtime": 1796085400.5623908,
+    "seen": 1796085862.186696,
+    "ast_hash": "04bdcbec2f0b719fc7a08eee044fd658",
+    "semantic_hash": ""
+  },
+  "src/projects/wallet/services/authServices.ts": {
+    "mtime": 1796085390.5670402,
+    "seen": 1796085862.1866972,
+    "ast_hash": "dec37fc772acc3d4360736d6506859e3",
+    "semantic_hash": ""
+  },
+  "src/projects/wallet/services/walletServices.ts": {
+    "mtime": 1796085390.5755668,
+    "seen": 1796085862.1866982,
+    "ast_hash": "add10d3ecf23cf811f9f2966a9b8b856",
+    "semantic_hash": ""
+  },
+  "src/projects/wallet/utils/encryptPassword.ts": {
+    "mtime": 1796079152.610452,
+    "seen": 1796085862.1866996,
+    "ast_hash": "29464f5cda74ecd89fb88998075fba4a",
+    "semantic_hash": ""
+  },
+  "src/projects/wallet/utils/formatNumberDecimal.ts": {
+    "mtime": 1796079152.6114507,
+    "seen": 1796085862.1867006,
+    "ast_hash": "bbae5dace4e718c671f2ab7db2bf3901",
+    "semantic_hash": ""
+  },
+  "src/projects/wallet/utils/sendEmail.ts": {
+    "mtime": 1796079152.6124504,
+    "seen": 1796085862.1867018,
+    "ast_hash": "d559b85604e32f76a49cb9523c84b52f",
+    "semantic_hash": ""
+  },
+  "src/shared/i18n/en.ts": {
+    "mtime": 1796085575.9191394,
+    "seen": 1796085862.186703,
+    "ast_hash": "f8ec8b42aef5d22c7e7fc6da92612bfb",
+    "semantic_hash": ""
+  },
+  "src/shared/i18n/es.ts": {
+    "mtime": 1796085575.9176364,
+    "seen": 1796085862.1867042,
+    "ast_hash": "88d32725ba2342dee3737217a8f10fea",
+    "semantic_hash": ""
+  },
+  "src/shared/i18n/handleTraductions.ts": {
+    "mtime": 1796085413.2633488,
+    "seen": 1796085862.1867054,
+    "ast_hash": "c229b184d0e002f049788a91c7d4f75f",
+    "semantic_hash": ""
+  },
+  "src/shared/types/request.ts": {
+    "mtime": 1796079152.6084466,
+    "seen": 1796085862.1867065,
+    "ast_hash": "7fba5a052d5e6b255e926b47c2cf7b9f",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/plans/2026-11-30-modular-projects-chef.md": {
+    "mtime": 1796085166.6719344,
+    "seen": 1796085862.186711,
+    "ast_hash": "8a99e9434e1862c956107e4f9e670642",
+    "semantic_hash": ""
+  },
+  "docs/superpowers/specs/2026-11-30-chef-agent-modular-design.md": {
+    "mtime": 1796084529.3813882,
+    "seen": 1796085862.1867123,
+    "ast_hash": "23f6410bbf4fca0ee59a28ead7fa9ee6",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1796085345.8741078,
+    "seen": 1796085862.1867137,
+    "ast_hash": "9ae6093a06e1439715828068899ebef5",
+    "semantic_hash": ""
+  }
+}
