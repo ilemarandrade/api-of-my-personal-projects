@@ -3,6 +3,7 @@ import cors from 'cors';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import { authRouter, walletRouter, initWallet } from './projects/wallet/index.js';
+import { chefRouter } from './projects/chef/index.js';
 
 dotenv.config();
 const mongoString: string = process.env.MONGO_URL || '/';
@@ -33,6 +34,7 @@ app.use(cors());
 // *** projects (v1) ***
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/wallet', walletRouter);
+app.use('/api/v1/chef', chefRouter);
 
 app.listen(PORT, () => {
   console.log(`API is listening on port ${PORT}`);

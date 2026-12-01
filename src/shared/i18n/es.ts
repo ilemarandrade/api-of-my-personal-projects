@@ -33,6 +33,14 @@ const es: TypesTraductions = {
         'Token expirado debes solicitar de nuevo recuperar contraseña',
     },
   },
+  chef: {
+    image_required: 'Se requiere una imagen (campo "image").',
+    invalid_image_type: 'Solo se permiten imágenes JPG, PNG o WEBP.',
+    image_too_large: 'La imagen debe pesar 4 MB o menos.',
+    preferences_too_long: 'Las preferencias deben tener 500 caracteres o menos.',
+    rate_limited: 'Demasiadas solicitudes, intenta de nuevo en una hora.',
+    agent_error: 'El chef no pudo procesar la imagen.',
+  },
 };
 
 export default es;

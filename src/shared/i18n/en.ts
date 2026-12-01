@@ -30,6 +30,14 @@ const en: TypesTraductions = {
       expired_token: 'Expired token you must request again to recover password',
     },
   },
+  chef: {
+    image_required: 'An image is required (field "image").',
+    invalid_image_type: 'Only JPG, PNG or WEBP images are allowed.',
+    image_too_large: 'The image must be 4 MB or smaller.',
+    preferences_too_long: 'Preferences must be 500 characters or fewer.',
+    rate_limited: 'Too many requests, try again in an hour.',
+    agent_error: 'The chef could not process the image.',
+  },
 };
 
 export default en;
