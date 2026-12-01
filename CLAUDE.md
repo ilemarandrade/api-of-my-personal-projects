@@ -24,7 +24,7 @@ There is no test suite.
 
 ## Required environment (`.env`, see `.env.example`)
 
-`MONGO_URL`, `PORT` (default 8081), `SECRET_JWT`, `EMAIL_TO_SEND_EMAIL`, `PASSWORD_TO_SEND_EMAIL` (Gmail SMTP via nodemailer, verified at startup by `initWallet()`), `OPENAI_API_KEY`, `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT` (LangSmith tracing needs no code, only these vars).
+`MONGO_URL`, `PORT` (default 8081), `SECRET_JWT`, `EMAIL_TO_SEND_EMAIL`, `PASSWORD_TO_SEND_EMAIL` (Gmail SMTP via nodemailer, verified at startup by `initWallet()`), `OPENAI_API_KEY`, `LANGSMITH_TRACING`, `LANGSMITH_API_KEY`, `LANGSMITH_PROJECT_CHEF` (LangSmith tracing; `LANGSMITH_TRACING` and `LANGSMITH_API_KEY` are shared by all projects, and each project gets its own `LANGSMITH_PROJECT_<NAME>`, which that project's code passes to the tracer: `new LangChainTracer({ projectName })` in `callbacks`).
 
 ## Architecture
 

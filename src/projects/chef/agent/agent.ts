@@ -23,7 +23,11 @@ export async function runChefAgent(input: ChefAgentInput): Promise<string> {
   //     `{ type: 'image_url', image_url: { url: input.imageDataUrl } }`.
   //  3. Llama `agent.invoke({ messages: [...] })` y devuelve el texto del
   //     último mensaje.
-  //  Con LANGSMITH_TRACING=true en el .env verás cada paso en LangSmith.
+  //  4. Para que las trazas vayan al proyecto de LangSmith del chef, pasa en
+  //     el invoke `{ callbacks: [new LangChainTracer({ projectName:
+  //     process.env.LANGSMITH_PROJECT_CHEF })] }` (LangChainTracer viene de
+  //     "@langchain/core/tracers/tracer_langchain"). Con LANGSMITH_TRACING=true
+  //     verás cada paso en LangSmith.
   const prefs = input.preferences;
   if (input.lang === 'es') {
     return `[stub] Aquí el chef propondrá platos a partir de tu foto${
