@@ -1,8 +1,8 @@
 import authServices from '../services/authServices.js';
 import jwt from 'jsonwebtoken';
-import handleTraductions from '../utils/handleTraductions.js';
+import handleTraductions from '../../../shared/i18n/handleTraductions.js';
 import { Response } from 'express';
-import { IRequest } from '../models/Request.js';
+import { IRequest } from '../../../shared/types/request.js';
 
 const login = async (req: IRequest, res: Response) => {
   const { lang = 'en' } = req.headers;

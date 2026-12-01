@@ -1,8 +1,8 @@
 import AccountModel, { IMovements } from '../models/Account.js';
 import moment from 'moment';
 import formatNumberDecimal from '../utils/formatNumberDecimal.js';
-import handleTraductions from '../utils/handleTraductions.js';
-import { ICommonServices, IResponseServices } from '../models/Request.js';
+import handleTraductions from '../../../shared/i18n/handleTraductions.js';
+import { ICommonServices, IResponseServices } from '../../../shared/types/request.js';
 
 interface IResponseCheckBalance {
   available_balance?: number;

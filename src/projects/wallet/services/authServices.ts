@@ -1,11 +1,11 @@
 import jwt from 'jsonwebtoken';
 import AccountModel from '../models/Account.js';
 import UserModel, { IUser } from '../models/User.js';
-import handleTraductions from '../utils/handleTraductions.js';
+import handleTraductions from '../../../shared/i18n/handleTraductions.js';
 import { transporter } from '../utils/sendEmail.js';
-import recoveryPasswordMail from '../constants/mails/recoveryPassword.js';
+import recoveryPasswordMail from '../mails/recoveryPassword.js';
 import { encrypt, compare } from '../utils/encryptPassword.js';
-import { IResponseServices, Lang } from '../models/Request.js';
+import { IResponseServices, Lang } from '../../../shared/types/request.js';
 
 interface ILogin {
   user: {

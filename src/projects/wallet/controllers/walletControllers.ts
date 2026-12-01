@@ -1,5 +1,5 @@
 import { Response } from 'express';
-import { IRequest } from '../models/Request.js';
+import { IRequest } from '../../../shared/types/request.js';
 import walletServices from '../services/walletServices.js';
 
 const check_balance = async (req: IRequest, res: Response) => {
