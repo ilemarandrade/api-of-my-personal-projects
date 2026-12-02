@@ -10,7 +10,8 @@ const webSearch = tool(
 
   {
     name: 'web_search',
-    description: 'Search the web for information',
+    description:
+      'Search the web for cooking and food facts only (ingredients, techniques, food safety). Never use it for anything unrelated to cooking.',
   }
 );
 
