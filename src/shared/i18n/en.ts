@@ -34,9 +34,11 @@ const en: TypesTraductions = {
     image_required: 'An image is required (field "image").',
     invalid_image_type: 'Only JPG, PNG or WEBP images are allowed.',
     image_too_large: 'The image must be 4 MB or smaller.',
-    preferences_too_long: 'Preferences must be 500 characters or fewer.',
+    message_too_long: 'The message must be 500 characters or fewer.',
     rate_limited: 'Too many requests, try again in an hour.',
     agent_error: 'The chef could not process the image.',
+    message_or_image_required: 'Send a message, an image, or both.',
+    invalid_thread_id: 'The threadId must be a valid UUID.',
     invalid_request: 'The request is not valid, check the sent fields.',
   },
 };

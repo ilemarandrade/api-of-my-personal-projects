@@ -37,9 +37,11 @@ const es: TypesTraductions = {
     image_required: 'Se requiere una imagen (campo "image").',
     invalid_image_type: 'Solo se permiten imágenes JPG, PNG o WEBP.',
     image_too_large: 'La imagen debe pesar 4 MB o menos.',
-    preferences_too_long: 'Las preferencias deben tener 500 caracteres o menos.',
+    message_too_long: 'El mensaje debe tener 500 caracteres o menos.',
     rate_limited: 'Demasiadas solicitudes, intenta de nuevo en una hora.',
     agent_error: 'El chef no pudo procesar la imagen.',
+    message_or_image_required: 'Envía un mensaje, una imagen o ambos.',
+    invalid_thread_id: 'El threadId debe ser un UUID válido.',
     invalid_request: 'La solicitud no es válida, revisa los campos enviados.',
   },
 };

@@ -23,7 +23,7 @@ const limiter = rateLimit({
 
 const uploadImage = multer({
   storage: multer.memoryStorage(),
-  // fieldSize: 500 chars of preferences in UTF-8 (up to 4 bytes each)
+  // fieldSize: 500 chars of message in UTF-8 (up to 4 bytes each)
   limits: { fileSize: 4 * 1024 * 1024, files: 1, fieldSize: 2048 },
   fileFilter: (_req, file, cb) => {
     if (ALLOWED_MIME_TYPES.includes(file.mimetype)) {
@@ -46,7 +46,7 @@ const upload = (req: Request, res: Response, next: NextFunction) => {
     let key = 'chef.invalid_request';
     if (error instanceof multer.MulterError) {
       if (error.code === 'LIMIT_FILE_SIZE') key = 'chef.image_too_large';
-      if (error.code === 'LIMIT_FIELD_VALUE') key = 'chef.preferences_too_long';
+      if (error.code === 'LIMIT_FIELD_VALUE') key = 'chef.message_too_long';
       if (
         error.code === 'LIMIT_UNEXPECTED_FILE' ||
         error.code === 'LIMIT_FILE_COUNT'
@@ -63,6 +63,6 @@ const upload = (req: Request, res: Response, next: NextFunction) => {
 
 const router = express.Router();
 
-router.post('/suggest', limiter, upload, chefController.suggest);
+router.post('/chat', limiter, upload, chefController.chat);
 
 export default router;
